@@ -1,0 +1,5 @@
+import {
+  "Wds980312/cn-payroll-tax" @lib,
+}
+
+pkgtype(kind: "executable")
