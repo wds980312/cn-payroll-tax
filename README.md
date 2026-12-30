@@ -12,6 +12,13 @@
 - **专项附加扣除**：子女教育、婴幼儿照护、继续教育、住房贷款利息、住房租金、赡养老人
 - **全年一次性奖金**：单独计税、并入综合所得增量税额、两种方式对比与推荐
 - **税后反算税前**：年度与月度（二分求解，精确到分）
+- **社保公积金估算**：个人缴费比例可配、基数上下限截断、分项明细
+- **劳务报酬预扣**：费用减除与三级超额累进预扣率
+- **稿酬 / 特许权使用费预扣**：稿酬减按 70%、20% 预扣率
+- **经营所得计税**：五级超额累进税率表
+- **离职一次性补偿计税**：3 倍社平免税、超出部分单独计税
+
+全部公式的政策依据与推导见 [docs/公式说明.md](docs/公式说明.md)。
 
 ## 公式来源
 
@@ -40,6 +47,12 @@
 | `gross_from_net_annual(net, annual_deductions)` | 年度税后反算税前 |
 | `gross_from_net_monthly(net, social, special)` | 月度到手工资反算税前月薪 |
 | `net_annual_income(gross, annual_deductions)` | 税前年薪 → 扣个税后收入 |
+| `social_insurance_estimate(base, min, max, rates)` | 社保公积金个人部分估算明细 |
+| `labor_withholding_tax(income)` | 单次劳务报酬预扣税额 |
+| `royalty_withholding_tax(income)` | 单次稿酬预扣税额 |
+| `franchise_withholding_tax(income)` | 单次特许权使用费预扣税额 |
+| `business_tax(taxable)` | 经营所得应纳税额 |
+| `severance_tax(compensation, avg_wage)` | 离职一次性补偿应纳税额 |
 
 ## 运行示例
 
@@ -82,9 +95,10 @@ let tax = @lib.cumulative_withholding(1, 20000.0, 2000.0,
 
 ## 测试
 
-`tax_test.mbt` 共 10 个测试，覆盖：各税率档位边界与跨档连续性、
-累计预扣逐月与跨档、年终奖 36000 元临界点、两种计税方式对比、
-税后反算税前往返一致性。
+各模块配套 `*_test.mbt`，共 27 个测试，覆盖：各税率档位边界与
+跨档连续性、累计预扣逐月与跨档、年终奖 36000 元临界点、两种计税
+方式对比、税后反算往返一致性、社保基数截断、劳务/稿酬/特许权
+预扣、经营所得与离职补偿计税、负数与月份越界等健壮性边界。
 
 ## 许可证
 
