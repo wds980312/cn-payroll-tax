@@ -1,8 +1,7 @@
 # cn-payroll-tax
 
-中国个人所得税与工资计算库，用 [MoonBit](https://www.moonbitlang.com/) 实现。
+中国个人所得税与工资计算库，用 [MoonBit](https://www.moonbitlang.com) 实现。
 为 MoonBit 线上开源黑客松参赛项目，解决 HR / 薪资系统开发中反复重写计税逻辑的问题。
-
 金额单位均为人民币元（`Double`），公开函数返回值四舍五入到分。
 
 ## 功能
@@ -17,6 +16,7 @@
 - **稿酬 / 特许权使用费预扣**：稿酬减按 70%、20% 预扣率
 - **经营所得计税**：五级超额累进税率表
 - **离职一次性补偿计税**：3 倍社平免税、超出部分单独计税
+- **年度汇算清缴**：全年应纳税额与已预缴税额比较，算出应补或应退税额
 
 全部公式的政策依据与推导见 [docs/公式说明.md](docs/公式说明.md)。
 
@@ -53,6 +53,8 @@
 | `franchise_withholding_tax(income)` | 单次特许权使用费预扣税额 |
 | `business_tax(taxable)` | 经营所得应纳税额 |
 | `severance_tax(compensation, avg_wage)` | 离职一次性补偿应纳税额 |
+| `annual_settlement(annual_income, special, additional, other, prepaid)` | 年度汇算清缴，返回 `Settlement`（应纳税额/已预缴/应补退） |
+| `is_refund(s)` | 汇算结果是否为应退税 |
 
 ## 运行示例
 
@@ -95,10 +97,10 @@ let tax = @lib.cumulative_withholding(1, 20000.0, 2000.0,
 
 ## 测试
 
-各模块配套 `*_test.mbt`，共 27 个测试，覆盖：各税率档位边界与
+各模块配套 `*_test.mbt`，共 30 个测试，覆盖：各税率档位边界与
 跨档连续性、累计预扣逐月与跨档、年终奖 36000 元临界点、两种计税
 方式对比、税后反算往返一致性、社保基数截断、劳务/稿酬/特许权
-预扣、经营所得与离职补偿计税、负数与月份越界等健壮性边界。
+预扣、经营所得与离职补偿计税、年度汇算应补/应退、负数与月份越界等健壮性边界。
 
 ## 许可证
 
