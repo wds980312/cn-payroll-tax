@@ -53,6 +53,8 @@
 | `franchise_withholding_tax(income)` | 单次特许权使用费预扣税额 |
 | `business_tax(taxable)` | 经营所得应纳税额 |
 | `severance_tax(compensation, avg_wage)` | 离职一次性补偿应纳税额 |
+| `medical_deduction(self_paid)` | 单人全年大病医疗可扣除金额（超 15000 元部分，限额 80000 元） |
+| `medical_deduction_family(self_paid_list)` | 全家大病医疗扣除合计（按人分别计算后求和） |
 | `annual_settlement(annual_income, special, additional, other, prepaid)` | 年度汇算清缴，返回 `Settlement`（应纳税额/已预缴/应补退） |
 | `is_refund(s)` | 汇算结果是否为应退税 |
 
@@ -97,7 +99,7 @@ let tax = @lib.cumulative_withholding(1, 20000.0, 2000.0,
 
 ## 测试
 
-各模块配套 `*_test.mbt`，共 30 个测试，覆盖：各税率档位边界与
+各模块配套 `*_test.mbt`，共 32 个测试，覆盖：各税率档位边界与
 跨档连续性、累计预扣逐月与跨档、年终奖 36000 元临界点、两种计税
 方式对比、税后反算往返一致性、社保基数截断、劳务/稿酬/特许权
 预扣、经营所得与离职补偿计税、年度汇算应补/应退、负数与月份越界等健壮性边界。
